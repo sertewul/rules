@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правила канала Serfant1</title>
+    <style>
+        /* --- Общие стили и сброс --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            background-image: radial-gradient(circle at 20% 30%, #1a0f1a 0%, #0a0a0a 90%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* --- Карточка правил --- */
+        .rules-card {
+            max-width: 780px;
+            width: 100%;
+            background: rgba(18, 18, 30, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(145, 71, 255, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(145, 71, 255, 0.08) inset;
+            border-radius: 36px;
+            padding: 45px 35px 40px;
+            transition: all 0.2s ease;
+        }
+
+        /* --- Шапка: аватар + никнейм --- */
+        .channel-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9147ff, #5a2a9e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 0 0 2px rgba(145, 71, 255, 0.4), 0 10px 20px -8px #000;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .channel-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .channel-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+        .channel-name span {
+            color: #9147ff;
+        }
+
+        .channel-sub {
+            font-size: 15px;
+            color: #a0a0b0;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .channel-sub i {
+            font-style: normal;
+            background: #1f1f2e;
+            padding: 0 10px;
+            border-radius: 40px;
+            color: #c0b8d0;
+            font-size: 13px;
+            border: 1px solid #2d2d44;
+        }
+
+        /* --- Заголовок правил --- */
+        .rules-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #e8e0f0;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .rules-title i {
+            font-style: normal;
+            font-size: 26px;
+        }
+        .rules-title small {
+            font-size: 14px;
+            font-weight: 400;
+            color: #7a7a8e;
+            margin-left: auto;
+            background: #181825;
+            padding: 4px 14px;
+            border-radius: 40px;
+            border: 1px solid #2a2a40;
+        }
+
+        /* --- Список правил (дизайн как Twitch) --- */
+        .rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 30px;
+        }
+
+        .rule-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 14px 18px;
+            border-radius: 18px;
+            border-left: 3px solid transparent;
+            transition: background 0.15s, border-color 0.15s;
+            border-left-color: #9147ff;
+        }
+
+        .rule-item:hover {
+            background: rgba(145, 71, 255, 0.07);
+            border-left-color: #b07aff;
+        }
+
+        .rule-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #9147ff;
+            min-width: 32px;
+            line-height: 1.4;
+            opacity: 0.7;
+            flex-shrink: 0;
+        }
+
+        .rule-text {
+            font-size: 17px;
+            line-height: 1.5;
+            color: #d8d4e4;
+            font-weight: 400;
+        }
+        .rule-text strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* --- Особый стиль для запрещённых правил (с красным акцентом) --- */
+        .rule-item.danger {
+            border-left-color: #ff4766;
+        }
+        .rule-item.danger .rule-number {
+            color: #ff4766;
+        }
+        .rule-item.danger:hover {
+            background: rgba(255, 71, 102, 0.08);
+            border-left-color: #ff7088;
+        }
+
+        /* --- Блок важного сообщения (ссылка на дискорд) --- */
+        .highlight-block {
+            background: rgba(145, 71, 255, 0.08);
+            border: 1px dashed rgba(145, 71, 255, 0.35);
+            border-radius: 24px;
+            padding: 18px 24px;
+            margin: 20px 0 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 18px;
+        }
+
+        .highlight-block span {
+            color: #ccc4dd;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .highlight-block .badge {
+            background: #9147ff;
+            color: white;
+            padding: 5px 18px;
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .highlight-block a {
+            color: #b48aff;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px dotted #5a3d8a;
+            transition: 0.2s;
+        }
+        .highlight-block a:hover {
+            color: #d4bfff;
+            border-bottom-color: #b48aff;
+        }
+
+        /* --- Футер --- */
+        .footer-note {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 14px;
+            color: #5a5a70;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 22px;
+            letter-spacing: 0.2px;
+        }
+        .footer-note a {
+            color: #7a6a9e;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer-note a:hover {
+            color: #b48aff;
+        }
+
+        /* --- Адаптив (мобильные) --- */
+        @media (max-width: 550px) {
+            .rules-card {
+                padding: 28px 18px 28px;
+                border-radius: 28px;
+            }
+            .channel-name {
+                font-size: 24px;
+            }
+            .avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+            }
+            .rule-item {
+                padding: 12px 12px;
+                gap: 12px;
+            }
+            .rule-text {
+                font-size: 15px;
+            }
+            .rules-title {
+                font-size: 19px;
+                flex-wrap: wrap;
+            }
+            .rules-title small {
+                margin-left: 0;
+                font-size: 12px;
+            }
+            .highlight-block {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .channel-header {
+                gap: 12px;
+            }
+            .rule-number {
+                min-width: 24px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rules-card">
+
+        <!-- Шапка канала -->
+        <div class="channel-header">
+            <div class="avatar">S</div>
+            <div class="channel-info">
+                <div class="channel-name">serfant<span>1</span></div>
+                <div class="channel-sub">
+                    <span>🔴 LIVE</span>
+                    <i>стример</i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Заголовок правил -->
+        <div class="rules-title">
+            <i>📋</i> Правила чата
+            <small>v2.0</small>
+        </div>
+
+        <!-- Список правил -->
+        <div class="rules-list">
+
+            <!-- Правило 1 -->
+            <div class="rule-item">
+                <div class="rule-number">01</div>
+                <div class="rule-text"><strong>Уважай</strong> стримера и зрителей. Никаких оскорблений, травли, провокаций или агрессии в сторону других людей в чате.</div>
+            </div>
+
+            <!-- Правило 2 (danger) -->
+            <div class="rule-item danger">
+                <div class="rule-number">02</div>
+                <div class="rule-text"><strong>❌ Запрещён спам</strong> — повторяющиеся сообщения, капс, флуд, бессмысленные символы. Один раз — смешно, десять раз — бан.</div>
+            </div>
+
+            <!-- Правило 3 -->
+            <div class="rule-item">
+                <div class="rule-number">03</div>
+                <div class="rule-text"><strong>Не давай бексит</strong> (бэксплей, бэксит) — если не играл, не говори, что надо делать. Доверься стримеру 😉</div>
+            </div>
+
+            <!-- Правило 4 (danger) -->
+            <div class="rule-item danger">
+                <div class="rule-number">04</div>
+                <div class="rule-text"><strong>🚫 Никаких ссылок</strong> на сторонние ресурсы, рекламу, файлы, сторонние каналы или подозрительные сайты.</div>
+            </div>
+
+            <!-- Правило 5 -->
+            <div class="rule-item">
+                <div class="rule-number">05</div>
+                <div class="rule-text"><strong>Не спойлерь!</strong> Если стример проходит сюжетную игру — не пиши концовку, повороты сюжета или секреты раньше времени.</div>
+            </div>
+
+            <!-- Правило 6 -->
+            <div class="rule-item">
+                <div class="rule-number">06</div>
+                <div class="rule-text"><strong>Политика, религия, хейт</strong> — это не темы для чата. Оставляем за скобками, здесь отдыхаем и играем.</div>
+            </div>
+
+            <!-- Правило 7 -->
+            <div class="rule-item">
+                <div class="rule-number">07</div>
+                <div class="rule-text"><strong>Поддерживай атмосферу</strong> — улыбайся, делись эмоциями, ставь смешные реакции. Мы здесь для веселья!</div>
+            </div>
+        </div>
+
+        <!-- Блок с дискордом / доп. инфа -->
+        <div class="highlight-block">
+            <span>💬 Общайся с комьюнити</span>
+            <span class="badge">Discord</span>
+            <span>— ссылка по запросу в чате</span>
+            <!-- если нужно вставить реальную ссылку, раскомментируй строку ниже -->
+            <!-- <a href="#">discord.gg/serfant1</a> -->
+        </div>
+
+        <!-- Маленький футер -->
+        <div class="footer-note">
+            ✦ Стример <strong>serfant1</strong> оставляет за собой право замутить или забанить за нарушение правил без предупреждения ✦<br>
+            <span style="font-size: 13px; color: #40405a;">Сделано с ❤️ для GitHub Pages · v2.0</span>
+        </div>
+    </div>
+</body>
+</html>
